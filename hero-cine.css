@@ -40,3 +40,16 @@
 .cine .hero-actions{width:230px;flex-direction:column;align-items:stretch;flex-wrap:nowrap}
 .cine .hero-intro{bottom:196px;width:300px;max-width:300px}}
 .hero.cine .hero-intro{display:none}
+
+/* Phones and tablets: a simple top-to-bottom stack (name, photo, headline, buttons). Desktop is unaffected. */
+@media(max-width:1000px){
+.hero.cine{display:flex;flex-direction:column;min-height:0;padding:34px 0 42px}
+.cine .hero-topline{order:1;position:relative;top:auto;left:auto;right:auto;padding:0 18px}
+.cine .cine-name{order:2;position:relative;top:auto;margin-top:22px;font-size:31vw;line-height:1}
+.cine .hero-visual{order:3;position:relative;inset:auto;min-height:0;height:auto;margin:-4vw 0 0;transform:none!important}
+.cine .hero-visual .live-hero{position:relative;left:auto;top:auto;bottom:auto;translate:none;transform:none!important;width:min(100%,520px);aspect-ratio:1312/1199;margin:0 auto}
+.cine .hero-visual .live-hero canvas{left:0;bottom:0;width:100%}
+.cine .hero-copy{order:4;position:relative;inset:auto;display:flex;flex-direction:column;gap:22px;padding:24px 18px 0;transform:none!important}
+.cine .hero-headline{position:static;font-size:clamp(28px,8vw,52px);line-height:1.04;transform:none!important}
+.cine .hero-actions{position:static;display:flex;flex-direction:row;flex-wrap:wrap;gap:12px;width:auto;max-width:none;margin:0;transform:none!important}
+}
