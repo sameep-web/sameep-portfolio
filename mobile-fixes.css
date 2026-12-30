@@ -1,111 +1,123 @@
-/* SAMEEP STUDIO V25 — MOBILE-ONLY OVERRIDES
-   Desktop rules are intentionally untouched. The existing cinematic
-   name, portrait canvas, tagline and actions are arranged as one stack. */
+/* SAMEEP STUDIO V25 — MOBILE HERO ORDER FIX
+   Mobile order: SAMEEP name → portrait → CTA buttons.
+   Desktop layout and desktop canvas animation are not changed. */
 
 @media (max-width: 800px) {
   .hero.cine {
-    min-height: 1080px;
-    height: auto;
+    position: relative;
+    height: auto !important;
+    min-height: calc(390px + 85.9vw) !important;
     overflow: hidden;
   }
 
-  /* Keep the oversized SAMEEP wordmark at the top. */
-  .cine-name {
-    top: 76px;
-    left: 2vw;
-    right: 2vw;
-    justify-content: center;
-    font-size: clamp(104px, 27vw, 170px);
-    line-height: .9;
-    white-space: nowrap;
-  }
-
   .cine .hero-topline {
-    top: 24px;
+    top: 22px;
     left: 4vw;
     right: 4vw;
     font-size: 9px;
     letter-spacing: .12em;
   }
 
-  /* Portrait sits directly beneath the name, centered and unobstructed. */
-  .cine .hero-visual {
-    inset: 0;
-    z-index: 4;
-  }
-  .cine .hero-visual .live-hero {
-    position: absolute;
-    top: auto;
-    left: 50%;
-    right: auto;
-    bottom: 270px;
-    translate: -50% 0;
-    width: min(94vw, 470px);
-    max-width: none;
-  }
-  .cine .hero-visual .live-hero canvas {
-    position: relative;
-    display: block;
-    left: 4%;
-    bottom: auto;
-    width: 92%;
-    height: auto;
+  /* 1. Name first */
+  .cine-name {
+    top: 82px !important;
+    left: 2vw !important;
+    right: 2vw !important;
+    display: flex;
+    justify-content: center;
+    font-size: clamp(88px, 25vw, 165px) !important;
+    line-height: .9;
+    white-space: nowrap;
+    z-index: 5;
   }
 
-  /* The tagline is a compact lower-left corner block, not beneath the CTA. */
+  /* 2. Portrait directly below the name.
+     Use the existing image asset on mobile; preserve canvas on desktop. */
+  .cine .hero-visual {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+  }
+
+  .cine .hero-visual .live-hero {
+    position: absolute;
+    top: 235px !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+    translate: -50% 0;
+    width: min(94vw, 560px) !important;
+    height: auto !important;
+    aspect-ratio: 1279 / 1169;
+    overflow: visible;
+  }
+
+  .cine .hero-visual .live-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    display: block;
+    background: url("assets/sameep-live.webp") center bottom / contain no-repeat;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .cine .hero-visual .live-hero canvas,
+  .cine .hero-visual .live-hero .live-ring,
+  .cine .hero-visual .live-hero .live-chip {
+    display: none !important;
+  }
+
+  .cine .hero-visual .hero-visual-glow,
+  .cine .hero-visual .hero-orbit,
+  .cine .hero-visual .float-panel,
+  .cine .hero-visual .hero-stamp {
+    display: none !important;
+  }
+
+  /* Keep the mobile hero clean: no overlapping tagline. */
   .cine .hero-copy {
     position: absolute;
     inset: 0;
     z-index: 6;
     pointer-events: none;
   }
-  .cine .hero-headline {
-    position: absolute;
-    top: auto;
-    left: 5vw;
-    right: 5vw;
-    bottom: 132px;
-    width: 90vw;
-    max-width: 520px;
-    margin: 0;
-    font-size: clamp(21px, 5.6vw, 30px);
-    line-height: 1.02;
-    letter-spacing: -.055em;
-    text-shadow: 0 2px 18px #000;
-  }
-  .cine .hero-headline .headline-line {
-    white-space: normal;
+
+  .cine .hero-headline,
+  .cine .hero-intro {
+    display: none !important;
   }
 
-  /* Buttons have their own row at the very bottom, never over the tagline. */
+  /* 3. Both CTA buttons appear after the portrait, stacked neatly. */
   .cine .hero-actions {
-    position: absolute;
-    top: auto;
-    left: 5vw;
-    right: 5vw;
-    bottom: 24px;
-    width: 90vw;
+    position: absolute !important;
+    top: calc(250px + 85.9vw) !important;
+    left: 5vw !important;
+    right: 5vw !important;
+    bottom: auto !important;
+    width: 90vw !important;
     max-width: 520px;
-    margin: 0;
-    display: flex;
+    margin: 0 auto !important;
+    display: flex !important;
     flex-direction: column;
     align-items: stretch;
-    justify-content: flex-start;
-    gap: 9px;
+    gap: 10px;
+    z-index: 8;
     pointer-events: auto;
   }
+
   .cine .hero-actions .button {
+    display: flex;
     width: 100%;
-    min-height: 46px;
+    min-height: 48px;
     justify-content: center;
-    padding: 11px 16px;
+    align-items: center;
+    padding: 12px 16px;
     font-size: 12px;
   }
 
-  /* Keep the original secondary intro hidden, as in the existing design. */
-  .cine .hero-intro { display: none; }
-
-  /* Selected Work: retain mobile swipe interaction and hide arrow controls. */
+  /* Existing non-hero mobile sections retained. */
   .ring3d {
     height: clamp(320px, 54vh, 460px);
   }
@@ -117,39 +129,44 @@
     font-size: 10px;
     line-height: 1.5;
   }
-
-  /* Crowd framing adjustment remains mobile-only. */
   .crowd-stage img { height: 82%; }
 }
 
 @media (max-width: 540px) {
-  .hero.cine { min-height: 1040px; }
+  .hero.cine {
+    min-height: calc(390px + 85.9vw) !important;
+  }
+
   .cine-name {
-    top: 82px;
-    font-size: clamp(100px, 26.5vw, 145px);
+    top: 82px !important;
+    font-size: clamp(88px, 25vw, 145px) !important;
   }
+
   .cine .hero-visual .live-hero {
-    bottom: 270px;
-    width: min(96vw, 440px);
+    top: 225px !important;
+    width: min(96vw, 500px) !important;
   }
-  .cine .hero-headline {
-    left: 5vw;
-    right: 5vw;
-    bottom: 132px;
-    width: 90vw;
-    font-size: clamp(20px, 5.5vw, 27px);
-  }
+
   .cine .hero-actions {
-    left: 5vw;
-    right: 5vw;
-    bottom: 22px;
-    width: 90vw;
+    top: calc(240px + 85.9vw) !important;
+    left: 5vw !important;
+    right: 5vw !important;
+    width: 90vw !important;
     gap: 8px;
   }
+
   .cine .hero-actions .button {
-    min-height: 44px;
-    font-size: 11px;
+    min-height: 46px;
+    font-size: 12px;
   }
+
   .ring3d { height: clamp(300px, 48vh, 390px); }
   .crowd-stage img { height: 78%; }
+}
+
+/* Desktop: explicitly retain the original interactive portrait canvas. */
+@media (min-width: 801px) {
+  .cine .hero-visual .live-hero::before {
+    content: none !important;
+  }
 }
