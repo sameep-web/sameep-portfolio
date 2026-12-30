@@ -1,0 +1,1 @@
+Add selected-work video files here when ready. The 3D carousel cards are 16:9 by default. Set a project's mediaRatio to '9:16' in script.js for a vertical clip; the carousel card itself stays landscape.
