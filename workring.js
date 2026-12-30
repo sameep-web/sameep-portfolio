@@ -3,7 +3,8 @@
   const old = document.querySelector('.orbit-stage');
   if (!old || !window.THREE) return;
   const T = THREE, stage = document.createElement('div'); stage.className = 'ring3d';
-  stage.innerHTML = '<button type="button" class="ring-btn prev" aria-label="Previous project">←</button><button type="button" class="ring-btn next" aria-label="Next project">→</button><span class="ring-hint">Scroll to rotate · click the front card to open</span>';
+  const touchMode = matchMedia('(pointer: coarse)').matches;
+  stage.innerHTML = '<button type="button" class="ring-btn prev" aria-label="Previous project">←</button><button type="button" class="ring-btn next" aria-label="Next project">→</button><span class="ring-hint">' + (touchMode ? 'Swipe left or right to rotate · tap the front card to open' : 'Scroll to rotate · click the front card to open') + '</span>';
   old.after(stage); old.classList.add('ring-off');
   const renderer = new T.WebGLRenderer({ antialias:true, alpha:true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75)); stage.prepend(renderer.domElement);
@@ -70,12 +71,19 @@
   // The desktop ring is wheel-driven, never dragged. A short pointer press is
   // still used only to select/open a card; it cannot rotate the carousel.
   el.addEventListener('pointerdown', e => {
-    pressed = { x:e.clientX, y:e.clientY, id:e.pointerId };
+    pressed = { x:e.clientX, y:e.clientY, id:e.pointerId, type:e.pointerType };
   });
   el.addEventListener('pointerup', e => {
     if (!pressed) return;
-    const moved = Math.hypot(e.clientX - pressed.x, e.clientY - pressed.y);
+    const start = pressed;
+    const dx = e.clientX - start.x, dy = e.clientY - start.y;
+    const moved = Math.hypot(dx, dy);
     pressed = null;
+    if (start.type !== 'mouse' && Math.abs(dx) > 28 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      touched = performance.now();
+      go(index + (dx < 0 ? 1 : -1));
+      return;
+    }
     if (moved > 7) return;
     const r = el.getBoundingClientRect();
     pt.set((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2);

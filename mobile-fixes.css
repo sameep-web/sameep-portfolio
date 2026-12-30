@@ -1,0 +1,83 @@
+/* SAMEEP STUDIO V25 — mobile-only refinements. Desktop styles are intentionally untouched. */
+@media (max-width: 800px) {
+  /* Keep the hero headline, calls to action and portrait in distinct vertical zones. */
+  .hero.cine {
+    min-height: max(940px, calc(100svh - 68px));
+  }
+  .cine .hero-headline {
+    top: 34%;
+    bottom: auto;
+    left: 4vw;
+    right: 4vw;
+    max-width: 92vw;
+  }
+  .cine .hero-actions {
+    top: 54%;
+    bottom: auto;
+    left: 4vw;
+    right: 4vw;
+    width: auto;
+    max-width: none;
+    justify-content: center;
+    gap: 9px;
+    flex-wrap: wrap;
+  }
+  .cine .hero-actions .button {
+    min-height: 48px;
+    padding-inline: 15px;
+    font-size: 11px;
+  }
+  .cine .hero-visual .live-hero {
+    bottom: -105px;
+    width: min(88vw, 460px);
+  }
+
+  /* The mobile carousel is controlled by horizontal swipes, not arrow-only taps. */
+  .ring3d {
+    height: clamp(320px, 54vh, 460px);
+  }
+  .ring3d canvas {
+    touch-action: pan-y;
+  }
+  .ring-btn {
+    display: none;
+  }
+  .ring-hint {
+    bottom: 3px;
+    padding-inline: 16px;
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  /* Reduce only the central closing-scene portrait to reveal more of the crowd. */
+  .crowd-stage img {
+    height: 82%;
+  }
+}
+
+@media (max-width: 540px) {
+  .cine .hero-headline {
+    top: 34%;
+    font-size: clamp(22px, 6.2vw, 31px);
+    line-height: 1.04;
+  }
+  .cine .hero-actions {
+    top: 52%;
+    gap: 7px;
+  }
+  .cine .hero-actions .button {
+    min-height: 44px;
+    padding-inline: 12px;
+    font-size: 10px;
+  }
+  .cine .hero-visual .live-hero {
+    bottom: -92px;
+    width: min(86vw, 410px);
+  }
+  .ring3d {
+    height: clamp(300px, 48vh, 390px);
+  }
+  .crowd-stage img {
+    height: 78%;
+  }
+}
